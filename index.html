@@ -41,7 +41,7 @@
     @media (min-width: 768px) { body { padding-bottom: 0; } }
     .font-display { font-family: var(--font-display); }
 
-    /* Header */
+    /* Header y Pestañas */
     header {
       position: sticky;
       top: 0;
@@ -57,11 +57,11 @@
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 12px 16px;
+      gap: 12px 14px;
     }
 
-    @media (min-width: 768px) {
-      .header-inner { flex-wrap: nowrap; padding: 16px; }
+    @media (min-width: 860px) {
+      .header-inner { flex-wrap: nowrap; padding: 14px 16px; }
     }
 
     .brand {
@@ -91,7 +91,6 @@
       font-weight: 700;
       text-transform: uppercase;
       line-height: 1;
-      letter-spacing: -0.01em;
     }
 
     .brand-sub {
@@ -103,42 +102,67 @@
 
     @media (min-width: 640px) { .brand-sub { display: block; } }
 
+    .nav-tabs-top {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .top-tab-btn {
+      height: 38px;
+      padding: 0 12px;
+      border-radius: 6px;
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      background: transparent;
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .top-tab-btn.active {
+      background: var(--primary);
+      color: var(--primary-fg);
+      border-color: var(--primary);
+    }
+
     .search-form { order: 3; width: 100%; }
-    @media (min-width: 768px) {
-      .search-form { order: 0; width: auto; flex: 1; max-width: 560px; margin: 0 auto; }
+    @media (min-width: 860px) {
+      .search-form { order: 0; width: auto; flex: 1; max-width: 420px; margin: 0 auto; }
     }
 
     .search-box { position: relative; }
     .search-input {
       width: 100%;
-      height: 44px;
+      height: 42px;
       border: 0;
       border-radius: 6px;
       background: var(--card);
       color: var(--fg);
-      padding: 0 38px;
+      padding: 0 36px;
       font-size: 14px;
       outline: none;
     }
     .search-input:focus { box-shadow: 0 0 0 3px var(--primary); }
-    .search-icon { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); color: var(--muted-fg); pointer-events: none; }
+    .search-icon { position: absolute; left: 11px; top: 50%; transform: translateY(-50%); color: var(--muted-fg); pointer-events: none; }
     .clear-btn {
-      position: absolute; right: 8px; top: 50%; transform: translateY(-50%);
+      position: absolute; right: 6px; top: 50%; transform: translateY(-50%);
       width: 28px; height: 28px; border: 0; border-radius: 4px; background: transparent;
       color: var(--muted-fg); cursor: pointer; display: grid; place-items: center;
     }
-    .clear-btn:hover { background: var(--muted); }
 
     .cart-btn {
       position: relative;
       margin-left: auto;
-      height: 44px;
-      padding: 0 16px;
+      height: 42px;
+      padding: 0 14px;
       border: 0;
       border-radius: 6px;
       background: var(--primary);
       color: var(--primary-fg);
-      font-weight: 600;
+      font-weight: 700;
       font-size: 14px;
       display: inline-flex;
       align-items: center;
@@ -146,11 +170,10 @@
       cursor: pointer;
       flex-shrink: 0;
     }
-    @media (min-width: 768px) { .cart-btn { margin-left: 0; } }
-    .cart-btn:hover { filter: brightness(0.95); }
+    @media (min-width: 860px) { .cart-btn { margin-left: 0; } }
 
     .cart-badge {
-      min-width: 24px; height: 24px; padding: 0 6px; border-radius: 999px;
+      min-width: 22px; height: 22px; padding: 0 6px; border-radius: 999px;
       background: var(--destructive); color: var(--destructive-fg);
       font-size: 12px; font-weight: 700; display: inline-grid; place-items: center;
     }
@@ -162,7 +185,7 @@
       padding: 24px 16px 48px;
       display: flex;
       flex-direction: column;
-      gap: 40px;
+      gap: 36px;
     }
 
     /* Carousel */
@@ -172,7 +195,7 @@
       position: relative; width: 100%; min-width: 100%; aspect-ratio: 3 / 4;
       background: linear-gradient(120deg, #1c1f22 0%, #2c3137 60%, #3b3522 100%);
     }
-    @media (min-width: 640px) { .slide { aspect-ratio: 16 / 9; max-height: 460px; } }
+    @media (min-width: 640px) { .slide { aspect-ratio: 16 / 9; max-height: 450px; } }
     .slide img { width: 100%; height: 100%; object-fit: cover; opacity: 0.65; display: block; }
     .slide-overlay {
       position: absolute; inset: 0;
@@ -194,7 +217,7 @@
     @media (min-width: 640px) { .slide-title { font-size: 56px; } }
     .slide-sub { margin: 0; color: rgba(255,255,255,0.84); font-size: 15px; line-height: 1.45; max-width: 440px; }
     .slide-cta {
-      align-self: flex-start; height: 44px; padding: 0 20px; border: 0; border-radius: 6px;
+      align-self: flex-start; height: 42px; padding: 0 18px; border: 0; border-radius: 6px;
       background: var(--primary); color: var(--primary-fg); font-weight: 600; font-size: 14px; cursor: pointer;
     }
     .carousel-dots { position: absolute; top: 20px; left: 24px; display: flex; gap: 6px; }
@@ -203,7 +226,6 @@
     .dot.active { width: 32px; background: var(--primary); }
     .carousel-arrows { position: absolute; bottom: 16px; right: 16px; display: flex; gap: 8px; }
     .arrow-btn { width: 40px; height: 40px; border: 0; border-radius: 6px; background: rgba(255,255,255,0.16); color: #fff; font-size: 18px; cursor: pointer; }
-    .arrow-btn:hover { background: rgba(255,255,255,0.3); }
 
     /* Sections & Nav */
     .section-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; border-bottom: 1px solid var(--border); padding-bottom: 12px; }
@@ -272,27 +294,20 @@
     .stepper button { width: 36px; height: 100%; border: 0; background: var(--secondary); color: var(--fg); font-weight: 700; font-size: 16px; cursor: pointer; }
     .stepper span { font-size: 14px; font-weight: 600; }
 
-    .empty-box { border: 1px dashed var(--border); background: var(--card); border-radius: var(--radius); padding: 56px 20px; text-align: center; }
+    /* Panel de Control del Propietario */
+    .admin-panel-box {
+      background: var(--card); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 20px; display: flex; flex-direction: column; gap: 16px;
+    }
+    .form-box { background: var(--bg); border: 1px solid var(--border); border-radius: 8px; padding: 14px; }
+    .sub-tabs { display: flex; flex-wrap: wrap; gap: 8px; border-bottom: 1px solid var(--border); padding-bottom: 10px; }
+    .sub-tab-btn { height: 36px; padding: 0 14px; border-radius: 6px; border: 1px solid var(--border); background: var(--bg); color: var(--fg); font-weight: 600; font-size: 13px; cursor: pointer; }
+    .sub-tab-btn.active { background: var(--fg); color: #fff; border-color: var(--fg); }
 
-    /* Footer limpio para el cliente */
-    footer { background: var(--fg); color: #fff; padding: 36px 16px; margin-top: 24px; }
-    .footer-inner { max-width: 1280px; margin: 0 auto; display: grid; gap: 24px; }
-    @media (min-width: 768px) { .footer-inner { grid-template-columns: 2fr 1fr; align-items: center; } }
-
-    /* Mobile Cart Bar */
-    .mobile-bar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 30; background: var(--card); border-top: 1px solid var(--border); padding: 10px 12px; display: block; }
-    @media (min-width: 768px) { .mobile-bar { display: none; } }
-    .mobile-bar-btn { width: 100%; height: 46px; border: 0; border-radius: 6px; background: var(--primary); color: var(--primary-fg); font-weight: 700; font-size: 15px; padding: 0 16px; display: flex; align-items: center; justify-content: space-between; cursor: pointer; }
-
-    /* Drawer & Modals */
-    .backdrop { position: fixed; inset: 0; z-index: 50; background: rgba(28,31,34,0.65); display: none; justify-content: flex-end; }
-    .backdrop.open { display: flex; }
-    .drawer { width: 100%; max-width: 460px; height: 100%; background: var(--card); color: var(--fg); display: flex; flex-direction: column; overflow-y: auto; padding: 20px; gap: 14px; }
-
-    .modal-backdrop { position: fixed; inset: 0; z-index: 50; background: rgba(28,31,34,0.65); display: none; align-items: center; justify-content: center; padding: 14px; }
-    .modal-backdrop.open { display: flex; }
-    .modal-card { width: 100%; max-width: 560px; max-height: 92vh; overflow-y: auto; background: var(--card); border-radius: var(--radius); padding: 20px; display: flex; flex-direction: column; gap: 12px; }
-    .admin-card { width: 100%; max-width: 1020px; max-height: 92vh; overflow-y: auto; background: var(--card); border-radius: var(--radius); padding: 22px; display: flex; flex-direction: column; gap: 16px; }
+    .grid-2 { display: grid; grid-template-columns: 1fr; gap: 10px; }
+    @media (min-width: 640px) { .grid-2 { grid-template-columns: 1fr 1fr; } }
+    .grid-3 { display: grid; grid-template-columns: 1fr; gap: 10px; }
+    @media (min-width: 640px) { .grid-3 { grid-template-columns: repeat(3, 1fr); } }
 
     .field { display: flex; flex-direction: column; gap: 4px; margin-bottom: 10px; }
     .field label { font-size: 13px; font-weight: 600; }
@@ -301,6 +316,40 @@
       font-size: 14px; font-family: inherit; background: #fff; color: var(--fg);
     }
 
+    .btn-primary { height: 38px; padding: 0 14px; border: 0; border-radius: 6px; background: var(--primary); color: var(--primary-fg); font-weight: 700; cursor: pointer; font-size: 13px; }
+    .btn-outline { height: 38px; padding: 0 14px; border: 1px solid var(--border); border-radius: 6px; background: var(--card); color: var(--fg); font-weight: 600; cursor: pointer; font-size: 13px; text-decoration: none; display: inline-flex; align-items: center; gap: 6px; }
+    .btn-danger { height: 32px; padding: 0 10px; border: 0; border-radius: 6px; background: var(--destructive); color: var(--destructive-fg); font-weight: 600; font-size: 12px; cursor: pointer; }
+
+    .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 6px; margin-top: 14px; background: #fff; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td { padding: 9px 10px; border-bottom: 1px solid var(--border); text-align: left; }
+    th { background: var(--bg); font-weight: 700; }
+
+    .link-generator-box {
+      background: #fffdf5; border: 1px solid var(--primary); border-radius: 8px; padding: 14px;
+    }
+
+    .savings-preview { padding: 8px 12px; border-radius: 6px; background: #fff5f5; border: 1px solid #fecaca; color: var(--destructive); font-size: 13px; font-weight: 700; }
+
+    /* Footer */
+    footer { background: var(--fg); color: #fff; padding: 32px 16px; margin-top: 24px; }
+    .footer-inner { max-width: 1280px; margin: 0 auto; display: grid; gap: 20px; }
+    @media (min-width: 768px) { .footer-inner { grid-template-columns: 2fr 1fr; align-items: center; } }
+
+    /* Mobile Cart Bar */
+    .mobile-bar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 30; background: var(--card); border-top: 1px solid var(--border); padding: 10px 12px; display: block; }
+    @media (min-width: 768px) { .mobile-bar { display: none; } }
+    .mobile-bar-btn { width: 100%; height: 46px; border: 0; border-radius: 6px; background: var(--primary); color: var(--primary-fg); font-weight: 700; font-size: 15px; padding: 0 16px; display: flex; align-items: center; justify-content: space-between; cursor: pointer; }
+
+    /* Drawer & Modal */
+    .backdrop { position: fixed; inset: 0; z-index: 50; background: rgba(28,31,34,0.65); display: none; justify-content: flex-end; }
+    .backdrop.open { display: flex; }
+    .drawer { width: 100%; max-width: 460px; height: 100%; background: var(--card); color: var(--fg); display: flex; flex-direction: column; overflow-y: auto; padding: 20px; gap: 14px; }
+
+    .modal-backdrop { position: fixed; inset: 0; z-index: 50; background: rgba(28,31,34,0.65); display: none; align-items: center; justify-content: center; padding: 14px; }
+    .modal-backdrop.open { display: flex; }
+    .modal-card { width: 100%; max-width: 560px; max-height: 92vh; overflow-y: auto; background: var(--card); border-radius: var(--radius); padding: 20px; display: flex; flex-direction: column; gap: 12px; }
+
     .mode-group { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-bottom: 10px; }
     .mode-btn {
       padding: 8px 6px; border-radius: 6px; border: 1px solid var(--border); background: var(--bg);
@@ -308,35 +357,12 @@
     }
     .mode-btn.active { background: var(--fg); color: #fff; border-color: var(--fg); }
 
-    .logistics-box {
-      background: var(--bg); border: 1px solid var(--border); border-radius: 6px;
-      padding: 12px; margin-bottom: 12px; font-size: 13px;
-    }
-
+    .logistics-box { background: var(--bg); border: 1px solid var(--border); border-radius: 6px; padding: 12px; margin-bottom: 12px; font-size: 13px; }
     .btn-wa { width: 100%; height: 46px; border: 0; border-radius: 6px; background: var(--success); color: var(--success-fg); font-weight: 700; font-size: 15px; cursor: pointer; }
-    .btn-primary { height: 38px; padding: 0 14px; border: 0; border-radius: 6px; background: var(--primary); color: var(--primary-fg); font-weight: 700; cursor: pointer; }
-    .btn-outline { height: 38px; padding: 0 14px; border: 1px solid var(--border); border-radius: 6px; background: var(--card); color: var(--fg); font-weight: 600; cursor: pointer; font-size: 13px; }
-    .btn-danger { height: 32px; padding: 0 10px; border: 0; border-radius: 6px; background: var(--destructive); color: var(--destructive-fg); font-weight: 600; font-size: 12px; cursor: pointer; }
-
-    .tabs { display: flex; flex-wrap: wrap; gap: 8px; border-bottom: 1px solid var(--border); padding-bottom: 10px; }
-    .tab-btn { height: 36px; padding: 0 14px; border-radius: 6px; border: 1px solid var(--border); background: var(--bg); color: var(--fg); font-weight: 600; font-size: 13px; cursor: pointer; }
-    .tab-btn.active { background: var(--fg); color: #fff; border-color: var(--fg); }
-
-    .form-grid-2 { display: grid; grid-template-columns: 1fr; gap: 10px; }
-    @media (min-width: 640px) { .form-grid-2 { grid-template-columns: 1fr 1fr; } }
-    .form-grid-3 { display: grid; grid-template-columns: 1fr; gap: 10px; }
-    @media (min-width: 640px) { .form-grid-3 { grid-template-columns: repeat(3, 1fr); } }
-
-    .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 6px; margin-top: 14px; }
-    table { width: 100%; border-collapse: collapse; font-size: 13px; }
-    th, td { padding: 9px 10px; border-bottom: 1px solid var(--border); text-align: left; }
-    th { background: var(--bg); font-weight: 700; }
-
     .cart-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 10px 0; border-bottom: 1px solid var(--border); }
     .spec-list { margin: 6px 0 0; padding-left: 18px; font-size: 13px; }
     .spec-list li { margin-bottom: 4px; }
-    .savings-preview { padding: 8px 12px; border-radius: 6px; background: #fff5f5; border: 1px solid #fecaca; color: var(--destructive); font-size: 13px; font-weight: 700; }
-    .share-link-box { background: var(--bg); border: 1px solid var(--border); border-radius: 8px; padding: 12px; }
+    .empty-box { border: 1px dashed var(--border); background: var(--card); border-radius: var(--radius); padding: 56px 20px; text-align: center; }
   </style>
 </head>
 <body>
@@ -349,6 +375,12 @@
           <span class="brand-sub" id="storeSlogan">Todo para tu obra, al mejor precio</span>
         </span>
       </a>
+
+      <!-- Pestañas fijas al lado: se ocultan si el enlace tiene ?vista=comprador o #comprar -->
+      <div class="nav-tabs-top" id="ownerTabsBar">
+        <button type="button" class="top-tab-btn active" id="tabViewStore">Tienda</button>
+        <button type="button" class="top-tab-btn" id="tabViewAdmin">Panel de Control</button>
+      </div>
 
       <form class="search-form" id="searchForm" role="search">
         <div class="search-box">
@@ -367,47 +399,396 @@
   </header>
 
   <main>
-    <section class="carousel" id="promoCarousel" aria-label="Promociones">
-      <div class="carousel-track" id="carouselTrack"></div>
-      <div class="carousel-dots" id="carouselDots"></div>
-      <div class="carousel-arrows">
-        <button type="button" class="arrow-btn" id="prevSlide" aria-label="Anterior">‹</button>
-        <button type="button" class="arrow-btn" id="nextSlide" aria-label="Siguiente">›</button>
-      </div>
-    </section>
-
-    <section id="offersSection" style="display:none;">
-      <div class="section-head">
-        <div>
-          <h2 class="section-title">🔥 Ofertas de la semana</h2>
-          <p class="section-sub">Precios especiales hasta agotar stock</p>
+    <!-- VISTA TIENDA -->
+    <div id="storeView" style="display:flex;flex-direction:column;gap:36px;">
+      <section class="carousel" id="promoCarousel" aria-label="Promociones">
+        <div class="carousel-track" id="carouselTrack"></div>
+        <div class="carousel-dots" id="carouselDots"></div>
+        <div class="carousel-arrows">
+          <button type="button" class="arrow-btn" id="prevSlide" aria-label="Anterior">‹</button>
+          <button type="button" class="arrow-btn" id="nextSlide" aria-label="Siguiente">›</button>
         </div>
-        <button type="button" class="btn-outline" id="seeAllOffers">Ver todas →</button>
-      </div>
-      <div class="offers-row" id="offersRow"></div>
-    </section>
+      </section>
 
-    <section id="catalogSection">
-      <nav class="cat-nav" id="categoryNav" aria-label="Categorías"></nav>
-
-      <div class="controls-bar">
-        <div>
-          <h2 class="section-title" id="catalogHeading">Todos los productos</h2>
-          <p class="section-sub" id="catalogCount">0 productos</p>
+      <section id="offersSection" style="display:none;">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title">🔥 Ofertas de la semana</h2>
+            <p class="section-sub">Precios especiales hasta agotar stock</p>
+          </div>
+          <button type="button" class="btn-outline" id="seeAllOffers">Ver todas →</button>
         </div>
-        <label style="display:flex;align-items:center;gap:8px;font-size:14px;">
-          <span style="color:var(--muted-fg);">Ordenar</span>
-          <select id="sortSelect" class="select-sort">
-            <option value="relevancia">Disponibles primero</option>
-            <option value="precio-asc">Menor precio</option>
-            <option value="precio-desc">Mayor precio</option>
-            <option value="nombre">Nombre A-Z</option>
-          </select>
-        </label>
+        <div class="offers-row" id="offersRow"></div>
+      </section>
+
+      <section id="catalogSection">
+        <nav class="cat-nav" id="categoryNav" aria-label="Categorías"></nav>
+
+        <div class="controls-bar">
+          <div>
+            <h2 class="section-title" id="catalogHeading">Todos los productos</h2>
+            <p class="section-sub" id="catalogCount">0 productos</p>
+          </div>
+          <label style="display:flex;align-items:center;gap:8px;font-size:14px;">
+            <span style="color:var(--muted-fg);">Ordenar</span>
+            <select id="sortSelect" class="select-sort">
+              <option value="relevancia">Disponibles primero</option>
+              <option value="precio-asc">Menor precio</option>
+              <option value="precio-desc">Mayor precio</option>
+              <option value="nombre">Nombre A-Z</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="grid" id="productGrid"></div>
+      </section>
+    </div>
+
+    <!-- VISTA PANEL DE CONTROL DEL PROPIETARIO -->
+    <div id="adminView" style="display:none;">
+      <div id="adminLoginBox" class="admin-panel-box" style="max-width:440px;margin:16px auto;">
+        <h2 class="font-display" style="margin:0;font-size:28px;text-transform:uppercase;">Acceso Panel de Control</h2>
+        <p style="margin:0;font-size:13px;color:var(--muted-fg);">Ingresá tu clave para administrar productos, fotos, precios, CSV y logística.</p>
+        <form id="adminLoginForm">
+          <div class="field">
+            <label for="adminPassInput">Clave de propietario</label>
+            <input id="adminPassInput" type="password" required placeholder="Clave..." />
+          </div>
+          <button type="submit" class="btn-primary" style="width:100%;">Abrir Panel de Control</button>
+        </form>
       </div>
 
-      <div class="grid" id="productGrid"></div>
-    </section>
+      <div id="adminWorkspace" class="admin-panel-box" style="display:none;">
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;border-bottom:1px solid var(--border);padding-bottom:12px;">
+          <div>
+            <h2 class="font-display" style="margin:0;font-size:28px;text-transform:uppercase;">Panel de Control del Propietario</h2>
+            <p style="margin:2px 0 0;font-size:13px;color:var(--muted-fg);" id="adminHeaderInfo"></p>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:8px;">
+            <button type="button" class="btn-outline" id="exportProdCsvBtn">CSV Productos</button>
+            <button type="button" class="btn-outline" id="exportOrdersCsvBtn">CSV Pedidos</button>
+            <button type="button" class="btn-outline" id="exportJsonBtn">Exportar JSON</button>
+            <button type="button" class="btn-outline" id="importJsonBtn">Importar JSON</button>
+            <input type="file" id="importJsonFile" accept=".json" style="display:none;" />
+            <button type="button" class="btn-outline" id="lockAdminBtn">Bloquear</button>
+          </div>
+        </div>
+
+        <!-- Enlace limpio para pasar a los compradores -->
+        <div class="link-generator-box">
+          <div style="font-weight:700;font-size:14px;margin-bottom:6px;">Enlace limpio para pasar a los compradores (sin pestaña de Panel de Control)</div>
+          <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
+            <input id="buyerLinkInput" type="text" readonly style="flex:1;min-width:240px;border:1px solid var(--border);border-radius:6px;padding:8px 10px;font-size:13px;background:#fff;" />
+            <button type="button" class="btn-primary" id="copyBuyerLinkBtn">Copiar enlace comprador</button>
+            <a id="openBuyerLinkBtn" target="_blank" class="btn-outline">Abrir vista comprador</a>
+          </div>
+        </div>
+
+        <div class="sub-tabs">
+          <button type="button" class="sub-tab-btn active" data-subtab="sub-productos">Productos y Ofertas</button>
+          <button type="button" class="sub-tab-btn" data-subtab="sub-categorias">Categorías</button>
+          <button type="button" class="sub-tab-btn" data-subtab="sub-promos">Promociones Carrusel</button>
+          <button type="button" class="sub-tab-btn" data-subtab="sub-logistica">Logística (Zonas y GPS)</button>
+        </div>
+
+        <!-- SUBTAB PRODUCTOS -->
+        <div id="sub-productos">
+          <form id="productForm" class="form-box">
+            <input type="hidden" id="editProdSlug" />
+            <h3 id="prodFormTitle" style="margin:0 0 12px;font-size:16px;">Nuevo producto</h3>
+
+            <div class="grid-3">
+              <div class="field">
+                <label for="prodName">Nombre *</label>
+                <input id="prodName" type="text" required placeholder="Ej: Taladro percutor 20V" />
+              </div>
+              <div class="field">
+                <label for="prodCode">Código / SKU *</label>
+                <input id="prodCode" type="text" required placeholder="Ej: HE-001" />
+              </div>
+              <div class="field">
+                <label for="prodCategory">Categoría *</label>
+                <select id="prodCategory"></select>
+              </div>
+            </div>
+
+            <div class="grid-3">
+              <div class="field">
+                <label for="prodBrand">Marca</label>
+                <input id="prodBrand" type="text" placeholder="Ej: Dewalt" />
+              </div>
+              <div class="field">
+                <label for="prodStock">Cantidad en stock *</label>
+                <input id="prodStock" type="number" min="0" required value="10" />
+              </div>
+              <div class="field">
+                <label for="prodUnit">Unidad</label>
+                <input id="prodUnit" type="text" value="unidad" />
+              </div>
+            </div>
+
+            <div class="grid-2">
+              <div class="field">
+                <label for="prodImage">Foto (ruta en repo ej: img/taladro.jpg o URL)</label>
+                <input id="prodImage" type="text" placeholder="img/taladro.jpg" />
+              </div>
+              <div class="field">
+                <label for="prodActive">Visibilidad para clientes</label>
+                <select id="prodActive">
+                  <option value="true">Visible para clientes</option>
+                  <option value="false">Oculto para clientes</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="grid-2">
+              <div class="field">
+                <label for="prodDesc">Descripción</label>
+                <textarea id="prodDesc" rows="2"></textarea>
+              </div>
+              <div class="field">
+                <label for="prodSpecs">Características (una por línea)</label>
+                <textarea id="prodSpecs" rows="2"></textarea>
+              </div>
+            </div>
+
+            <div style="background:#fff;padding:12px;border-radius:6px;border:1px solid var(--border);margin-bottom:12px;">
+              <label style="display:flex;align-items:center;gap:8px;font-weight:700;font-size:14px;cursor:pointer;margin-bottom:10px;">
+                <input type="checkbox" id="prodIsPromo" />
+                Producto en promoción (precio de oferta en rojo y porcentaje de ahorro)
+              </label>
+              <div class="grid-2">
+                <div class="field" style="margin-bottom:0;">
+                  <label for="prodPriceBefore">Precio de antes / normal (Gs.) *</label>
+                  <input id="prodPriceBefore" type="number" min="0" required />
+                </div>
+                <div class="field" style="margin-bottom:0;">
+                  <label for="prodPriceNow">Precio de ahora / oferta (Gs.)</label>
+                  <input id="prodPriceNow" type="number" min="0" />
+                </div>
+              </div>
+              <div id="promoSavingsPreview" class="savings-preview" style="display:none;margin-top:10px;"></div>
+            </div>
+
+            <div style="display:flex;gap:8px;">
+              <button type="submit" class="btn-primary">Guardar producto</button>
+              <button type="button" class="btn-outline" id="cancelProdEdit">Limpiar</button>
+            </div>
+          </form>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Cód</th>
+                  <th>Producto</th>
+                  <th>Precio</th>
+                  <th>Stock</th>
+                  <th>Cliente</th>
+                  <th>Acciones</th>
+                </tr>
+              </thead>
+              <tbody id="adminProductsTable"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- SUBTAB CATEGORÍAS -->
+        <div id="sub-categorias" style="display:none;">
+          <form id="categoryForm" class="form-box">
+            <h3 style="margin:0 0 10px;font-size:16px;">Nueva categoría</h3>
+            <div class="grid-3">
+              <div class="field">
+                <label for="catName">Nombre *</label>
+                <input id="catName" type="text" required placeholder="Ej: Bulonería" />
+              </div>
+              <div class="field">
+                <label for="catIcon">Ícono</label>
+                <input id="catIcon" type="text" value="🔩" />
+              </div>
+              <div class="field">
+                <label for="catOrder">Orden</label>
+                <input id="catOrder" type="number" value="7" />
+              </div>
+            </div>
+            <button type="submit" class="btn-primary">Agregar categoría</button>
+          </form>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Orden</th>
+                  <th>Categoría</th>
+                  <th>Slug</th>
+                  <th>Productos</th>
+                  <th>Acción</th>
+                </tr>
+              </thead>
+              <tbody id="adminCategoriesTable"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- SUBTAB PROMOCIONES -->
+        <div id="sub-promos" style="display:none;">
+          <form id="promoForm" class="form-box">
+            <input type="hidden" id="editPromoSlug" />
+            <h3 id="promoFormTitle" style="margin:0 0 10px;font-size:16px;">Promoción del carrusel</h3>
+            <div class="grid-2">
+              <div class="field">
+                <label for="promoTitle">Título *</label>
+                <input id="promoTitle" type="text" required />
+              </div>
+              <div class="field">
+                <label for="promoTag">Etiqueta (ej: Hasta -15%)</label>
+                <input id="promoTag" type="text" />
+              </div>
+            </div>
+            <div class="grid-2">
+              <div class="field">
+                <label for="promoImage">Foto promoción (ej: img/promo1.jpg)</label>
+                <input id="promoImage" type="text" />
+              </div>
+              <div class="field">
+                <label for="promoCategory">Categoría vinculada</label>
+                <select id="promoCategory"></select>
+              </div>
+            </div>
+            <div class="field">
+              <label for="promoSub">Descripción</label>
+              <textarea id="promoSub" rows="2"></textarea>
+            </div>
+            <label style="display:flex;align-items:center;gap:8px;font-size:13px;margin-bottom:10px;">
+              <input type="checkbox" id="promoActive" checked /> Activa
+            </label>
+            <div style="display:flex;gap:8px;">
+              <button type="submit" class="btn-primary">Guardar promoción</button>
+              <button type="button" class="btn-outline" id="cancelPromoEdit">Limpiar</button>
+            </div>
+          </form>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Título</th>
+                  <th>Etiqueta</th>
+                  <th>Categoría</th>
+                  <th>Estado</th>
+                  <th>Acciones</th>
+                </tr>
+              </thead>
+              <tbody id="adminPromosTable"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- SUBTAB LOGÍSTICA -->
+        <div id="sub-logistica" style="display:none;">
+          <form id="storeForm" class="form-box">
+            <h3 style="margin:0 0 10px;font-size:16px;">Tienda, WhatsApp y coordenadas del local (para GPS)</h3>
+            <div class="grid-2">
+              <div class="field">
+                <label for="cfgName">Nombre tienda</label>
+                <input id="cfgName" type="text" required />
+              </div>
+              <div class="field">
+                <label for="cfgWhatsapp">WhatsApp destino (ej: 595981123456)</label>
+                <input id="cfgWhatsapp" type="text" required />
+              </div>
+            </div>
+            <div class="grid-2">
+              <div class="field">
+                <label for="cfgLat">Latitud del local (GPS)</label>
+                <input id="cfgLat" type="number" step="any" />
+              </div>
+              <div class="field">
+                <label for="cfgLng">Longitud del local (GPS)</label>
+                <input id="cfgLng" type="number" step="any" />
+              </div>
+            </div>
+            <div class="grid-2">
+              <div class="field">
+                <label for="cfgAddress">Dirección</label>
+                <input id="cfgAddress" type="text" />
+              </div>
+              <div class="field">
+                <label for="cfgSchedule">Horario</label>
+                <input id="cfgSchedule" type="text" />
+              </div>
+            </div>
+            <button type="submit" class="btn-primary">Guardar configuración</button>
+          </form>
+
+          <form id="zoneForm" class="form-box" style="margin-top:14px;">
+            <h3 style="margin:0 0 10px;font-size:16px;">Zonas por dirección / barrio</h3>
+            <div class="grid-3">
+              <div class="field" style="margin-bottom:0;">
+                <label for="zoneName">Nombre de zona</label>
+                <input id="zoneName" type="text" required placeholder="Ej: Zona 1 Centro" />
+              </div>
+              <div class="field" style="margin-bottom:0;">
+                <label for="zoneCost">Costo (Gs.)</label>
+                <input id="zoneCost" type="number" min="0" required value="15000" />
+              </div>
+              <div class="field" style="margin-bottom:0;">
+                <label for="zoneBarrios">Barrios clave (separados por coma)</label>
+                <input id="zoneBarrios" type="text" placeholder="centro, san roque, catedral" />
+              </div>
+            </div>
+            <button type="submit" class="btn-primary" style="margin-top:10px;">Agregar zona</button>
+          </form>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Zona</th>
+                  <th>Costo</th>
+                  <th>Barrios clave</th>
+                  <th>Acción</th>
+                </tr>
+              </thead>
+              <tbody id="adminZonesTable"></tbody>
+            </table>
+          </div>
+
+          <form id="bracketForm" class="form-box" style="margin-top:14px;">
+            <h3 style="margin:0 0 10px;font-size:16px;">Tramos por distancia GPS (km desde el local)</h3>
+            <div class="grid-3">
+              <div class="field" style="margin-bottom:0;">
+                <label for="bracketName">Nombre tramo</label>
+                <input id="bracketName" type="text" required placeholder="Ej: Hasta 5 km" />
+              </div>
+              <div class="field" style="margin-bottom:0;">
+                <label for="bracketMaxKm">Distancia máxima (km)</label>
+                <input id="bracketMaxKm" type="number" step="0.1" min="0.1" required value="5" />
+              </div>
+              <div class="field" style="margin-bottom:0;">
+                <label for="bracketCost">Costo (Gs.)</label>
+                <input id="bracketCost" type="number" min="0" required value="20000" />
+              </div>
+            </div>
+            <button type="submit" class="btn-primary" style="margin-top:10px;">Agregar tramo GPS</button>
+          </form>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Tramo</th>
+                  <th>Hasta (km)</th>
+                  <th>Costo</th>
+                  <th>Acción</th>
+                </tr>
+              </thead>
+              <tbody id="adminBracketsTable"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
   </main>
 
   <footer>
@@ -540,345 +921,15 @@
     </div>
   </div>
 
-  <!-- Modal Panel del Propietario (oculto para clientes; se abre con #admin o Ctrl+Shift+A) -->
-  <div class="modal-backdrop" id="adminModal" role="dialog" aria-modal="true">
-    <div class="admin-card">
-      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;border-bottom:1px solid var(--border);padding-bottom:12px;">
-        <div>
-          <h3 class="font-display" style="margin:0;font-size:28px;text-transform:uppercase;">Panel del Propietario</h3>
-          <p style="margin:2px 0 0;font-size:13px;color:var(--muted-fg);">Atajo: Ctrl + Shift + A o URL con #admin</p>
-        </div>
-        <div style="display:flex;flex-wrap:wrap;gap:8px;">
-          <button type="button" class="btn-outline" id="exportProdCsvBtn">CSV Productos</button>
-          <button type="button" class="btn-outline" id="exportOrdersCsvBtn">CSV Pedidos</button>
-          <button type="button" class="btn-outline" id="exportJsonBtn">Exportar JSON</button>
-          <button type="button" class="btn-outline" id="importJsonBtn">Importar JSON</button>
-          <input type="file" id="importJsonFile" accept=".json" style="display:none;" />
-          <button type="button" class="btn-outline" id="closeAdminBtn">✕ Cerrar</button>
-        </div>
-      </div>
-
-      <!-- Enlace limpio para pasar a los compradores -->
-      <div class="share-link-box">
-        <div style="font-weight:700;font-size:13px;margin-bottom:6px;">Enlace limpio para pasar a los compradores (sin panel)</div>
-        <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
-          <input id="buyerShareUrl" type="text" readonly style="flex:1;min-width:220px;border:1px solid var(--border);border-radius:6px;padding:8px 10px;font-size:13px;background:#fff;" />
-          <button type="button" class="btn-primary" id="copyBuyerUrlBtn">Copiar enlace</button>
-          <a id="previewBuyerUrlLink" target="_blank" class="btn-outline" style="text-decoration:none;">Abrir vista comprador</a>
-        </div>
-      </div>
-
-      <div class="tabs">
-        <button type="button" class="tab-btn active" data-tab="tab-productos">Productos y Ofertas</button>
-        <button type="button" class="tab-btn" data-tab="tab-categorias">Categorías</button>
-        <button type="button" class="tab-btn" data-tab="tab-promos">Promociones Carrusel</button>
-        <button type="button" class="tab-btn" data-tab="tab-logistica">Logística (Zonas y GPS)</button>
-      </div>
-
-      <!-- TAB PRODUCTOS -->
-      <div id="tab-productos">
-        <form id="productForm" style="background:var(--bg);padding:14px;border-radius:8px;border:1px solid var(--border);">
-          <input type="hidden" id="editProdSlug" />
-          <h4 id="prodFormTitle" style="margin:0 0 12px;font-size:16px;">Nuevo producto</h4>
-
-          <div class="form-grid-3">
-            <div class="field">
-              <label for="prodName">Nombre *</label>
-              <input id="prodName" type="text" required placeholder="Ej: Taladro percutor 20V" />
-            </div>
-            <div class="field">
-              <label for="prodCode">Código / SKU *</label>
-              <input id="prodCode" type="text" required placeholder="Ej: HE-001" />
-            </div>
-            <div class="field">
-              <label for="prodCategory">Categoría *</label>
-              <select id="prodCategory"></select>
-            </div>
-          </div>
-
-          <div class="form-grid-3">
-            <div class="field">
-              <label for="prodBrand">Marca</label>
-              <input id="prodBrand" type="text" placeholder="Ej: Dewalt" />
-            </div>
-            <div class="field">
-              <label for="prodStock">Cantidad en stock *</label>
-              <input id="prodStock" type="number" min="0" required value="10" />
-            </div>
-            <div class="field">
-              <label for="prodUnit">Unidad</label>
-              <input id="prodUnit" type="text" value="unidad" />
-            </div>
-          </div>
-
-          <div class="form-grid-2">
-            <div class="field">
-              <label for="prodImage">Foto (ruta ej: img/taladro.jpg o URL)</label>
-              <input id="prodImage" type="text" placeholder="img/taladro.jpg" />
-            </div>
-            <div class="field">
-              <label for="prodActive">Visibilidad para clientes</label>
-              <select id="prodActive">
-                <option value="true">Visible para clientes</option>
-                <option value="false">Oculto para clientes</option>
-              </select>
-            </div>
-          </div>
-
-          <div class="form-grid-2">
-            <div class="field">
-              <label for="prodDesc">Descripción</label>
-              <textarea id="prodDesc" rows="2"></textarea>
-            </div>
-            <div class="field">
-              <label for="prodSpecs">Características (una por línea)</label>
-              <textarea id="prodSpecs" rows="2"></textarea>
-            </div>
-          </div>
-
-          <div style="background:#fff;padding:12px;border-radius:6px;border:1px solid var(--border);margin-bottom:12px;">
-            <label style="display:flex;align-items:center;gap:8px;font-weight:700;font-size:14px;cursor:pointer;margin-bottom:10px;">
-              <input type="checkbox" id="prodIsPromo" />
-              Producto en promoción (precio de oferta en rojo y porcentaje de ahorro)
-            </label>
-            <div class="form-grid-2">
-              <div class="field" style="margin-bottom:0;">
-                <label for="prodPriceBefore">Precio de antes / normal (Gs.) *</label>
-                <input id="prodPriceBefore" type="number" min="0" required />
-              </div>
-              <div class="field" style="margin-bottom:0;">
-                <label for="prodPriceNow">Precio de ahora / oferta (Gs.)</label>
-                <input id="prodPriceNow" type="number" min="0" />
-              </div>
-            </div>
-            <div id="promoSavingsPreview" class="savings-preview" style="display:none;margin-top:10px;"></div>
-          </div>
-
-          <div style="display:flex;gap:8px;">
-            <button type="submit" class="btn-primary">Guardar producto</button>
-            <button type="button" class="btn-outline" id="cancelProdEdit">Limpiar</button>
-          </div>
-        </form>
-
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th>Cód</th>
-                <th>Producto</th>
-                <th>Precio</th>
-                <th>Stock</th>
-                <th>Cliente</th>
-                <th>Acciones</th>
-              </tr>
-            </thead>
-            <tbody id="adminProductsTable"></tbody>
-          </table>
-        </div>
-      </div>
-
-      <!-- TAB CATEGORÍAS -->
-      <div id="tab-categorias" style="display:none;">
-        <form id="categoryForm" style="background:var(--bg);padding:14px;border-radius:8px;border:1px solid var(--border);">
-          <h4 style="margin:0 0 10px;">Nueva categoría</h4>
-          <div class="form-grid-3">
-            <div class="field">
-              <label for="catName">Nombre *</label>
-              <input id="catName" type="text" required placeholder="Ej: Bulonería" />
-            </div>
-            <div class="field">
-              <label for="catIcon">Ícono</label>
-              <input id="catIcon" type="text" value="🔩" />
-            </div>
-            <div class="field">
-              <label for="catOrder">Orden</label>
-              <input id="catOrder" type="number" value="7" />
-            </div>
-          </div>
-          <button type="submit" class="btn-primary">Agregar categoría</button>
-        </form>
-
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th>Orden</th>
-                <th>Categoría</th>
-                <th>Slug</th>
-                <th>Productos</th>
-                <th>Acción</th>
-              </tr>
-            </thead>
-            <tbody id="adminCategoriesTable"></tbody>
-          </table>
-        </div>
-      </div>
-
-      <!-- TAB PROMOCIONES -->
-      <div id="tab-promos" style="display:none;">
-        <form id="promoForm" style="background:var(--bg);padding:14px;border-radius:8px;border:1px solid var(--border);">
-          <input type="hidden" id="editPromoSlug" />
-          <h4 id="promoFormTitle" style="margin:0 0 10px;">Promoción del carrusel</h4>
-          <div class="form-grid-2">
-            <div class="field">
-              <label for="promoTitle">Título *</label>
-              <input id="promoTitle" type="text" required />
-            </div>
-            <div class="field">
-              <label for="promoTag">Etiqueta (ej: Hasta -15%)</label>
-              <input id="promoTag" type="text" />
-            </div>
-          </div>
-          <div class="form-grid-2">
-            <div class="field">
-              <label for="promoImage">Foto promoción (ej: img/promo1.jpg)</label>
-              <input id="promoImage" type="text" />
-            </div>
-            <div class="field">
-              <label for="promoCategory">Categoría vinculada</label>
-              <select id="promoCategory"></select>
-            </div>
-          </div>
-          <div class="field">
-            <label for="promoSub">Descripción</label>
-            <textarea id="promoSub" rows="2"></textarea>
-          </div>
-          <label style="display:flex;align-items:center;gap:8px;font-size:13px;margin-bottom:10px;">
-            <input type="checkbox" id="promoActive" checked /> Activa
-          </label>
-          <div style="display:flex;gap:8px;">
-            <button type="submit" class="btn-primary">Guardar promoción</button>
-            <button type="button" class="btn-outline" id="cancelPromoEdit">Limpiar</button>
-          </div>
-        </form>
-
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th>Título</th>
-                <th>Etiqueta</th>
-                <th>Categoría</th>
-                <th>Estado</th>
-                <th>Acciones</th>
-              </tr>
-            </thead>
-            <tbody id="adminPromosTable"></tbody>
-          </table>
-        </div>
-      </div>
-
-      <!-- TAB LOGÍSTICA -->
-      <div id="tab-logistica" style="display:none;">
-        <form id="storeForm" style="background:var(--bg);padding:14px;border-radius:8px;border:1px solid var(--border);">
-          <h4 style="margin:0 0 10px;">Tienda, WhatsApp y coordenadas del local (para GPS)</h4>
-          <div class="form-grid-2">
-            <div class="field">
-              <label for="cfgName">Nombre tienda</label>
-              <input id="cfgName" type="text" required />
-            </div>
-            <div class="field">
-              <label for="cfgWhatsapp">WhatsApp destino (ej: 595981123456)</label>
-              <input id="cfgWhatsapp" type="text" required />
-            </div>
-          </div>
-          <div class="form-grid-2">
-            <div class="field">
-              <label for="cfgLat">Latitud del local (GPS)</label>
-              <input id="cfgLat" type="number" step="any" />
-            </div>
-            <div class="field">
-              <label for="cfgLng">Longitud del local (GPS)</label>
-              <input id="cfgLng" type="number" step="any" />
-            </div>
-          </div>
-          <div class="form-grid-2">
-            <div class="field">
-              <label for="cfgAddress">Dirección</label>
-              <input id="cfgAddress" type="text" />
-            </div>
-            <div class="field">
-              <label for="cfgSchedule">Horario</label>
-              <input id="cfgSchedule" type="text" />
-            </div>
-          </div>
-          <button type="submit" class="btn-primary">Guardar configuración</button>
-        </form>
-
-        <form id="zoneForm" style="background:var(--bg);padding:14px;border-radius:8px;border:1px solid var(--border);margin-top:14px;">
-          <h4 style="margin:0 0 10px;">Zonas por dirección / barrio</h4>
-          <div class="form-grid-3">
-            <div class="field" style="margin-bottom:0;">
-              <label for="zoneName">Nombre de zona</label>
-              <input id="zoneName" type="text" required placeholder="Ej: Zona 1 Centro" />
-            </div>
-            <div class="field" style="margin-bottom:0;">
-              <label for="zoneCost">Costo (Gs.)</label>
-              <input id="zoneCost" type="number" min="0" required value="15000" />
-            </div>
-            <div class="field" style="margin-bottom:0;">
-              <label for="zoneBarrios">Barrios clave (separados por coma)</label>
-              <input id="zoneBarrios" type="text" placeholder="centro, san roque, catedral" />
-            </div>
-          </div>
-          <button type="submit" class="btn-primary" style="margin-top:10px;">Agregar zona</button>
-        </form>
-
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th>Zona</th>
-                <th>Costo</th>
-                <th>Barrios clave</th>
-                <th>Acción</th>
-              </tr>
-            </thead>
-            <tbody id="adminZonesTable"></tbody>
-          </table>
-        </div>
-
-        <form id="bracketForm" style="background:var(--bg);padding:14px;border-radius:8px;border:1px solid var(--border);margin-top:14px;">
-          <h4 style="margin:0 0 10px;">Tramos por distancia GPS (km desde el local)</h4>
-          <div class="form-grid-3">
-            <div class="field" style="margin-bottom:0;">
-              <label for="bracketName">Nombre tramo</label>
-              <input id="bracketName" type="text" required placeholder="Ej: Hasta 5 km" />
-            </div>
-            <div class="field" style="margin-bottom:0;">
-              <label for="bracketMaxKm">Distancia máxima (km)</label>
-              <input id="bracketMaxKm" type="number" step="0.1" min="0.1" required value="5" />
-            </div>
-            <div class="field" style="margin-bottom:0;">
-              <label for="bracketCost">Costo (Gs.)</label>
-              <input id="bracketCost" type="number" min="0" required value="20000" />
-            </div>
-          </div>
-          <button type="submit" class="btn-primary" style="margin-top:10px;">Agregar tramo GPS</button>
-        </form>
-
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th>Tramo</th>
-                <th>Hasta (km)</th>
-                <th>Costo</th>
-                <th>Acción</th>
-              </tr>
-            </thead>
-            <tbody id="adminBracketsTable"></tbody>
-          </table>
-        </div>
-      </div>
-    </div>
-  </div>
-
   <script>
     const ADMIN_PASS = "admin123"; // <-- Cambia esta clave antes de publicar
     const STORAGE_KEY = "ferreteria_store_data_v2";
     const CART_KEY = "ferreteria_cart_v2";
     const CRM_ORDERS_KEY = "ferreteria_crm_orders_v1";
+
+    const isBuyerOnlyLink =
+      new URLSearchParams(window.location.search).get("vista") === "comprador" ||
+      window.location.hash === "#comprar";
 
     const DEFAULT_DATA = {
       store: {
@@ -998,6 +1049,8 @@
       deliveryMode: "retiro",
       selectedZoneId: DB.shippingZones[0]?.id || "",
       gpsCoords: null,
+      adminUnlocked: false,
+      activeTopTab: "store",
       cart: JSON.parse(localStorage.getItem(CART_KEY) || "[]")
     };
 
@@ -1126,6 +1179,34 @@
       saveCart();
     }
 
+    function getBuyerShareLink() {
+      const base = window.location.origin + window.location.pathname;
+      return base + "?vista=comprador";
+    }
+
+    function applyTopTabsState() {
+      const tabsBar = document.getElementById("ownerTabsBar");
+      if (isBuyerOnlyLink) {
+        tabsBar.style.display = "none";
+        state.activeTopTab = "store";
+      } else {
+        tabsBar.style.display = "flex";
+      }
+
+      document.getElementById("tabViewStore").classList.toggle("active", state.activeTopTab === "store");
+      document.getElementById("tabViewAdmin").classList.toggle("active", state.activeTopTab === "admin");
+
+      document.getElementById("storeView").style.display = state.activeTopTab === "store" ? "flex" : "none";
+      document.getElementById("adminView").style.display = (!isBuyerOnlyLink && state.activeTopTab === "admin") ? "block" : "none";
+
+      if (!isBuyerOnlyLink && state.activeTopTab === "admin") {
+        document.getElementById("adminLoginBox").style.display = state.adminUnlocked ? "none" : "block";
+        document.getElementById("adminWorkspace").style.display = state.adminUnlocked ? "flex" : "none";
+        if (state.adminUnlocked) renderAdminTables();
+      }
+      renderCartUI();
+    }
+
     function renderStoreInfo() {
       const waClean = String(DB.store.whatsapp || "").replace(/\D/g, "");
       document.getElementById("storeName").textContent = DB.store.nombre;
@@ -1136,9 +1217,10 @@
       document.getElementById("footerShipping").textContent = DB.store.envio ? "🚚 " + DB.store.envio : "";
       document.getElementById("footerWaLink").href = `https://wa.me/${waClean}?text=${encodeURIComponent("Hola, quiero consultar sobre productos de " + DB.store.nombre)}`;
 
-      const cleanBuyerUrl = window.location.origin + window.location.pathname;
-      document.getElementById("buyerShareUrl").value = cleanBuyerUrl;
-      document.getElementById("previewBuyerUrlLink").href = cleanBuyerUrl;
+      const buyerUrl = getBuyerShareLink();
+      document.getElementById("buyerLinkInput").value = buyerUrl;
+      document.getElementById("openBuyerLinkBtn").href = buyerUrl;
+      document.getElementById("adminHeaderInfo").textContent = `${DB.store.nombre} · WhatsApp: ${DB.store.whatsapp}`;
     }
 
     function renderCarousel() {
@@ -1279,6 +1361,8 @@
     }
 
     function selectCategory(slug, shouldScroll = true) {
+      state.activeTopTab = "store";
+      applyTopTabsState();
       state.category = slug;
       renderCatalog();
       if (shouldScroll) document.getElementById("catalogSection").scrollIntoView({ behavior: "smooth", block: "start" });
@@ -1357,7 +1441,7 @@
 
       const mobileBar = document.getElementById("mobileCartBar");
       const drawerOpen = document.getElementById("cartDrawer").classList.contains("open");
-      if (count > 0 && !drawerOpen) {
+      if (count > 0 && !drawerOpen && state.activeTopTab === "store") {
         mobileBar.style.display = "block";
         document.getElementById("mobileCartLabel").textContent = `🛒 Ver carrito (${count})`;
         document.getElementById("mobileCartTotal").textContent = formatGs(total);
@@ -1395,7 +1479,7 @@
       }).join("");
     }
 
-    // --- PANEL DEL PROPIETARIO ---
+    // --- PANEL DE CONTROL ---
     function fillCategorySelects() {
       const opts = DB.categories.map((c) => `<option value="${c.slug}">${c.nombre}</option>`).join("");
       document.getElementById("prodCategory").innerHTML = opts;
@@ -1580,95 +1664,49 @@
       renderOffers();
       renderCatalog();
       renderCartUI();
-      renderAdminTables();
+      applyTopTabsState();
     }
 
-    function openAdminWithAuth() {
-      const pass = prompt("Ingresa la clave del propietario:");
-      if (pass !== ADMIN_PASS) {
-        if (pass !== null) alert("Clave incorrecta.");
-        return;
-      }
-      renderAdminTables();
-      document.getElementById("adminModal").classList.add("open");
-    }
-
-    // Acceso discreto solo para el propietario (#admin o Ctrl+Shift+A)
-    window.addEventListener("hashchange", () => {
-      if (window.location.hash === "#admin") openAdminWithAuth();
-    });
-    document.addEventListener("keydown", (e) => {
-      if ((e.ctrlKey || e.metaKey) && e.shiftKey && e.key.toLowerCase() === "a") {
-        e.preventDefault();
-        openAdminWithAuth();
-      }
+    // Eventos Pestañas Superiores
+    document.getElementById("tabViewStore").addEventListener("click", () => {
+      state.activeTopTab = "store";
+      applyTopTabsState();
     });
 
-    document.getElementById("closeAdminBtn").addEventListener("click", () => {
-      document.getElementById("adminModal").classList.remove("open");
-      if (window.location.hash === "#admin") history.replaceState(null, "", window.location.pathname + window.location.search);
+    document.getElementById("tabViewAdmin").addEventListener("click", () => {
+      if (isBuyerOnlyLink) return;
+      state.activeTopTab = "admin";
+      applyTopTabsState();
     });
 
-    document.getElementById("copyBuyerUrlBtn").addEventListener("click", () => {
-      const val = document.getElementById("buyerShareUrl").value;
-      navigator.clipboard?.writeText(val);
-      alert("Enlace limpio copiado para pasar a los compradores:\n" + val);
-    });
-
-    document.querySelectorAll(".mode-btn").forEach((btn) => {
-      btn.addEventListener("click", () => setDeliveryMode(btn.dataset.mode));
-    });
-
-    document.getElementById("deliveryAddress").addEventListener("input", (e) => {
-      const matched = detectZoneFromAddress(e.target.value);
-      const hint = document.getElementById("zoneDetectionHint");
-      if (matched) {
-        state.selectedZoneId = matched.id;
-        document.getElementById("zoneSelect").value = matched.id;
-        hint.textContent = `Zona detectada automáticamente: ${matched.nombre} (${formatGs(matched.costo)})`;
+    document.getElementById("adminLoginForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      if (document.getElementById("adminPassInput").value === ADMIN_PASS) {
+        state.adminUnlocked = true;
+        document.getElementById("adminPassInput").value = "";
+        applyTopTabsState();
       } else {
-        hint.textContent = "";
+        alert("Clave incorrecta.");
       }
-      renderCartUI();
     });
 
-    document.getElementById("zoneSelect").addEventListener("change", (e) => {
-      state.selectedZoneId = e.target.value;
-      renderCartUI();
+    document.getElementById("lockAdminBtn").addEventListener("click", () => {
+      state.adminUnlocked = false;
+      applyTopTabsState();
     });
 
-    document.getElementById("useGpsBtn").addEventListener("click", () => {
-      const statusEl = document.getElementById("gpsStatus");
-      if (!navigator.geolocation) {
-        statusEl.textContent = "Tu navegador no soporta GPS. Podés usar Dirección / Zona.";
-        return;
-      }
-      statusEl.textContent = "Obteniendo ubicación GPS...";
-      navigator.geolocation.getCurrentPosition(
-        (pos) => {
-          const lat = pos.coords.latitude;
-          const lng = pos.coords.longitude;
-          const originLat = Number(DB.store.lat ?? -25.2867);
-          const originLng = Number(DB.store.lng ?? -57.6470);
-          const distKm = haversineKm(originLat, originLng, lat, lng);
-          const bracket = getGpsBracketForKm(distKm);
-          state.gpsCoords = { lat, lng, distanceKm: distKm, bracket };
-          statusEl.innerHTML = `Distancia: <strong>${distKm.toFixed(1)} km</strong> · Tramo: <strong>${bracket.nombre}</strong> (${formatGs(bracket.costo)}) · <a href="https://maps.google.com/?q=${lat},${lng}" target="_blank" rel="noopener">Ver en Maps</a>`;
-          renderCartUI();
-        },
-        () => {
-          statusEl.textContent = "No se obtuvo el GPS. Podés escribir tu dirección y elegir zona.";
-        },
-        { enableHighAccuracy: true, timeout: 10000 }
-      );
+    document.getElementById("copyBuyerLinkBtn").addEventListener("click", () => {
+      const link = document.getElementById("buyerLinkInput").value;
+      navigator.clipboard?.writeText(link);
+      alert("Enlace para compradores copiado:\n" + link);
     });
 
-    document.querySelectorAll(".tab-btn").forEach((btn) => {
+    document.querySelectorAll(".sub-tab-btn").forEach((btn) => {
       btn.addEventListener("click", () => {
-        document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
+        document.querySelectorAll(".sub-tab-btn").forEach((b) => b.classList.remove("active"));
         btn.classList.add("active");
-        const target = btn.dataset.tab;
-        ["tab-productos", "tab-categorias", "tab-promos", "tab-logistica"].forEach((id) => {
+        const target = btn.dataset.subtab;
+        ["sub-productos", "sub-categorias", "sub-promos", "sub-logistica"].forEach((id) => {
           document.getElementById(id).style.display = id === target ? "block" : "none";
         });
       });
@@ -1863,6 +1901,55 @@
       e.target.value = "";
     });
 
+    // Eventos Carrito y Logística
+    document.querySelectorAll(".mode-btn").forEach((btn) => {
+      btn.addEventListener("click", () => setDeliveryMode(btn.dataset.mode));
+    });
+
+    document.getElementById("deliveryAddress").addEventListener("input", (e) => {
+      const matched = detectZoneFromAddress(e.target.value);
+      const hint = document.getElementById("zoneDetectionHint");
+      if (matched) {
+        state.selectedZoneId = matched.id;
+        document.getElementById("zoneSelect").value = matched.id;
+        hint.textContent = `Zona detectada automáticamente: ${matched.nombre} (${formatGs(matched.costo)})`;
+      } else {
+        hint.textContent = "";
+      }
+      renderCartUI();
+    });
+
+    document.getElementById("zoneSelect").addEventListener("change", (e) => {
+      state.selectedZoneId = e.target.value;
+      renderCartUI();
+    });
+
+    document.getElementById("useGpsBtn").addEventListener("click", () => {
+      const statusEl = document.getElementById("gpsStatus");
+      if (!navigator.geolocation) {
+        statusEl.textContent = "Tu navegador no soporta GPS. Podés usar Dirección / Zona.";
+        return;
+      }
+      statusEl.textContent = "Obteniendo ubicación GPS...";
+      navigator.geolocation.getCurrentPosition(
+        (pos) => {
+          const lat = pos.coords.latitude;
+          const lng = pos.coords.longitude;
+          const originLat = Number(DB.store.lat ?? -25.2867);
+          const originLng = Number(DB.store.lng ?? -57.6470);
+          const distKm = haversineKm(originLat, originLng, lat, lng);
+          const bracket = getGpsBracketForKm(distKm);
+          state.gpsCoords = { lat, lng, distanceKm: distKm, bracket };
+          statusEl.innerHTML = `Distancia: <strong>${distKm.toFixed(1)} km</strong> · Tramo: <strong>${bracket.nombre}</strong> (${formatGs(bracket.costo)}) · <a href="https://maps.google.com/?q=${lat},${lng}" target="_blank" rel="noopener">Ver en Maps</a>`;
+          renderCartUI();
+        },
+        () => {
+          statusEl.textContent = "No se obtuvo el GPS. Podés escribir tu dirección y elegir zona.";
+        },
+        { enableHighAccuracy: true, timeout: 10000 }
+      );
+    });
+
     document.getElementById("searchInput").addEventListener("input", (e) => {
       state.query = e.target.value;
       document.getElementById("clearSearch").style.display = state.query ? "grid" : "none";
@@ -1876,6 +1963,8 @@
     });
     document.getElementById("searchForm").addEventListener("submit", (e) => {
       e.preventDefault();
+      state.activeTopTab = "store";
+      applyTopTabsState();
       document.getElementById("catalogSection").scrollIntoView({ behavior: "smooth" });
     });
     document.getElementById("sortSelect").addEventListener("change", (e) => { state.sort = e.target.value; renderCatalog(); });
@@ -1989,9 +2078,6 @@
     }
 
     renderAll();
-    if (window.location.hash === "#admin") {
-      openAdminWithAuth();
-    }
   </script>
 </body>
 </html>
