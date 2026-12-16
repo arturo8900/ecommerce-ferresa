@@ -235,7 +235,7 @@
       gap: 40px;
     }
 
-    /* Promo Carousel */
+    /* Promo Carousel con mayor altura */
     .carousel {
       position: relative;
       overflow: hidden;
@@ -253,13 +253,14 @@
       position: relative;
       width: 100%;
       min-width: 100%;
-      aspect-ratio: 4 / 5;
+      aspect-ratio: 3 / 4;
       background: linear-gradient(120deg, #1c1f22 0%, #2c3137 60%, #3b3522 100%);
     }
 
     @media (min-width: 640px) {
       .slide {
-        aspect-ratio: 21 / 9;
+        aspect-ratio: 16 / 9;
+        max-height: 460px;
       }
     }
 
@@ -267,15 +268,14 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
-      opacity: 0.45;
+      opacity: 0.65;
       display: block;
     }
 
     .slide-overlay {
-      position: inset 0;
       position: absolute;
       inset: 0;
-      background: linear-gradient(to top, rgba(28,31,34,0.95), rgba(28,31,34,0.55), transparent);
+      background: linear-gradient(to top, rgba(28,31,34,0.95), rgba(28,31,34,0.5), transparent);
       display: flex;
       flex-direction: column;
       justify-content: flex-end;
@@ -285,7 +285,7 @@
 
     @media (min-width: 640px) {
       .slide-overlay {
-        background: linear-gradient(to right, rgba(28,31,34,0.95), rgba(28,31,34,0.65), transparent);
+        background: linear-gradient(to right, rgba(28,31,34,0.95), rgba(28,31,34,0.6), transparent);
         justify-content: center;
         max-width: 620px;
         padding: 48px;
@@ -427,13 +427,13 @@
     }
 
     .offer-item {
-      width: 190px;
+      width: 200px;
       flex-shrink: 0;
     }
 
     @media (min-width: 640px) {
       .offer-item {
-        width: 230px;
+        width: 245px;
       }
     }
 
@@ -531,9 +531,10 @@
       justify-content: space-between;
     }
 
+    /* Espacio de imagen más alto/largo */
     .card-img-wrap {
       position: relative;
-      aspect-ratio: 4 / 3;
+      aspect-ratio: 1 / 1;
       background: #e9ece7;
       cursor: pointer;
       overflow: hidden;
@@ -554,9 +555,9 @@
       color: var(--destructive-fg);
       font-family: var(--font-display);
       font-weight: 700;
-      font-size: 14px;
-      padding: 2px 8px;
-      border-radius: 3px;
+      font-size: 15px;
+      padding: 3px 9px;
+      border-radius: 4px;
     }
 
     .card-body {
@@ -587,17 +588,44 @@
       text-decoration: underline;
     }
 
-    .price-now {
-      font-size: 17px;
+    /* Señalización de precios: oferta resaltada en rojo, normal en amarillo */
+    .price-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      margin-top: 2px;
+    }
+
+    .price-promo-pill {
+      display: inline-flex;
+      align-items: center;
+      background: var(--destructive);
+      color: var(--destructive-fg);
+      font-size: 16px;
       font-weight: 700;
-      color: var(--fg);
+      padding: 3px 8px;
+      border-radius: 5px;
+      line-height: 1.15;
+    }
+
+    .price-normal-pill {
+      display: inline-flex;
+      align-items: center;
+      background: var(--primary);
+      color: var(--primary-fg);
+      font-size: 16px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 5px;
+      line-height: 1.15;
     }
 
     .price-old {
       font-size: 12px;
       color: var(--muted-fg);
       text-decoration: line-through;
-      margin-left: 6px;
+      font-weight: 500;
     }
 
     .stock-ok {
@@ -956,7 +984,7 @@
         </div>
         <button type="button" class="btn-outline" id="closeModal">✕</button>
       </div>
-      <img id="modalImg" src="" alt="" style="width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:6px;background:#e9ece7;" />
+      <img id="modalImg" src="" alt="" style="width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:6px;background:#e9ece7;" />
       <div id="modalPrice"></div>
       <div id="modalStock"></div>
       <p id="modalDesc" style="margin:0;line-height:1.5;color:var(--fg);"></p>
@@ -1003,7 +1031,6 @@
   </div>
 
   <script>
-    // 1. Datos de la tienda, categorías, promociones y productos
     const STORE = {
       nombre: "Ferretería El Constructor",
       eslogan: "Todo para tu obra, al mejor precio",
@@ -1022,6 +1049,7 @@
       { slug: "electricidad", nombre: "Electricidad", orden: 6, icon: "🔌" }
     ];
 
+    // Coloca aquí la URL de tus imágenes o rutas relativas tipo "img/promo1.jpg"
     const PROMOS = [
       {
         slug: "semana-herramienta",
@@ -1041,6 +1069,7 @@
       }
     ];
 
+    // Coloca aquí la URL de tus fotos o rutas relativas tipo "img/taladro.jpg"
     const PRODUCTS = [
       {
         slug: "taladro-percutor-20v",
@@ -1135,7 +1164,6 @@
       }
     ];
 
-    // 2. Utilidades de formato y búsqueda
     const ALL = "todas";
     const OFFERS = "ofertas";
     const CART_KEY = "ferreteria_cart_v1";
@@ -1159,6 +1187,22 @@
       return Math.round((1 - product.precioPromo / product.precio) * 100);
     }
 
+    function priceBadgeHTML(product) {
+      if (hasPromo(product)) {
+        return `
+          <div class="price-wrap">
+            <span class="price-promo-pill">${formatGs(product.precioPromo)}</span>
+            <span class="price-old">${formatGs(product.precio)}</span>
+          </div>
+        `;
+      }
+      return `
+        <div class="price-wrap">
+          <span class="price-normal-pill">${formatGs(product.precio)}</span>
+        </div>
+      `;
+    }
+
     function normalize(text) {
       return String(text || "")
         .toLowerCase()
@@ -1166,13 +1210,12 @@
         .replace(/[\u0300-\u036f]/g, "");
     }
 
-    // 3. Estado de la tienda y el carrito
     let state = {
       query: "",
       category: ALL,
       sort: "relevancia",
       slideIndex: 0,
-      cart: JSON.parse(localStorage.getItem(CART_KEY) || "[]") // [{ slug, qty }]
+      cart: JSON.parse(localStorage.getItem(CART_KEY) || "[]")
     };
 
     function saveCart() {
@@ -1210,7 +1253,6 @@
       return state.cart.find((i) => i.slug === slug)?.qty || 0;
     }
 
-    // 4. Renderizado de componentes
     function initStoreInfo() {
       document.getElementById("storeName").textContent = STORE.nombre;
       document.getElementById("storeSlogan").textContent = STORE.eslogan || "";
@@ -1261,10 +1303,6 @@
       if (product.stock <= 0) stockHtml = `<div class="stock-out">Sin stock</div>`;
       else if (product.stock <= 3) stockHtml = `<div class="stock-low">¡Últimas ${product.stock}!</div>`;
 
-      const priceHtml = promo
-        ? `<div><span class="price-now">${formatGs(product.precioPromo)}</span><span class="price-old">${formatGs(product.precio)}</span></div>`
-        : `<div><span class="price-now">${formatGs(product.precio)}</span></div>`;
-
       const actionHtml = product.stock <= 0
         ? `<button type="button" class="btn-add" disabled>Sin stock</button>`
         : qty > 0
@@ -1280,12 +1318,12 @@
           <div>
             <div class="card-img-wrap" onclick="openProductModal('${product.slug}')">
               ${promo ? `<span class="badge-off">-${pct}%</span>` : ""}
-              ${product.imagen ? `<img src="${product.imagen}" alt="${product.nombre}" />` : `<div style="width:100%;height:100%;display:grid;place-items:center;font-size:34px;">🛠️</div>`}
+              ${product.imagen ? `<img src="${product.imagen}" alt="${product.nombre}" />` : `<div style="width:100%;height:100%;display:grid;place-items:center;font-size:38px;">🛠️</div>`}
             </div>
             <div class="card-body">
               <div class="card-meta">${catName}${product.marca ? " · " + product.marca : ""}</div>
               <h3 class="card-title" onclick="openProductModal('${product.slug}')">${product.nombre}</h3>
-              ${priceHtml}
+              ${priceBadgeHTML(product)}
               ${stockHtml}
             </div>
           </div>
@@ -1405,7 +1443,6 @@
       renderCatalog();
     }
 
-    // Modal producto
     function openProductModal(slug) {
       const p = PRODUCTS.find((item) => item.slug === slug);
       if (!p) return;
@@ -1415,9 +1452,7 @@
       const img = document.getElementById("modalImg");
       img.src = p.imagen || "";
       img.style.display = p.imagen ? "block" : "none";
-      document.getElementById("modalPrice").innerHTML = hasPromo(p)
-        ? `<span class="price-now">${formatGs(p.precioPromo)}</span><span class="price-old">${formatGs(p.precio)}</span>`
-        : `<span class="price-now">${formatGs(p.precio)}</span>`;
+      document.getElementById("modalPrice").innerHTML = priceBadgeHTML(p);
       document.getElementById("modalStock").innerHTML = p.stock > 0
         ? `<span class="stock-ok">${p.stock} ${p.unidad}(s) disponibles</span>`
         : `<span class="stock-out">Sin stock</span>`;
@@ -1432,7 +1467,6 @@
       document.getElementById("productModal").classList.remove("open");
     }
 
-    // Carrito y WhatsApp
     function renderCartUI() {
       const count = state.cart.reduce((acc, item) => acc + item.qty, 0);
       const total = state.cart.reduce((acc, item) => {
@@ -1493,7 +1527,6 @@
       renderCartUI();
     }
 
-    // Eventos
     document.getElementById("searchInput").addEventListener("input", (e) => {
       state.query = e.target.value;
       document.getElementById("clearSearch").style.display = state.query ? "grid" : "none";
@@ -1550,7 +1583,6 @@
 
       const total = lines.reduce((sum, l) => sum + l.subtotal, 0);
 
-      // Guarda el pedido en localStorage para que luego tu CRM lo lea
       const orders = JSON.parse(localStorage.getItem(CRM_ORDERS_KEY) || "[]");
       orders.push({
         id: "PED-" + Date.now(),
@@ -1562,7 +1594,6 @@
       });
       localStorage.setItem(CRM_ORDERS_KEY, JSON.stringify(orders));
 
-      // Arma mensaje para WhatsApp
       const detalleTexto = lines.map((l) => `• [${l.codigo}] ${l.nombre} x${l.qty} (${formatGs(l.subtotal)})`).join("\n");
       const msg = [
         `Hola *${STORE.nombre}*, quiero realizar el siguiente pedido:`,
@@ -1580,12 +1611,10 @@
       window.open(waUrl, "_blank", "noopener");
     });
 
-    // Carrusel automático
     if (PROMOS.length > 1) {
       setInterval(() => goSlide(state.slideIndex + 1), 6000);
     }
 
-    // Arranque
     initStoreInfo();
     renderCarousel();
     renderOffers();
